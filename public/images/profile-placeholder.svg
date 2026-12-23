@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" fill="none">
+  <defs>
+    <linearGradient id="silhouetteGrad" x1="320" y1="80" x2="320" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E2E2E" />
+      <stop offset="50%" stop-color="#1C1C1C" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="160" y1="80" x2="480" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#171717" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <!-- Direct transparent-background portrait cutout silhouette -->
+  <path
+    d="M84 760 C98 564 176 472 320 472 C464 472 542 564 556 760 Z"
+    fill="url(#silhouetteGrad)"
+    stroke="url(#rimStroke)"
+    stroke-width="2.5"
+  />
+  <path d="M248 486 L320 622 L392 486" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M270 478 L320 554 L370 478" fill="#171717" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <rect x="274" y="346" width="92" height="122" rx="42" fill="#232323" />
+  <path
+    d="M320 76 C242 76 196 136 196 222 C196 314 248 386 320 386 C392 386 444 314 444 222 C444 136 398 76 320 76 Z"
+    fill="url(#silhouetteGrad)"
+    stroke="url(#rimStroke)"
+    stroke-width="2.5"
+  />
+</svg>

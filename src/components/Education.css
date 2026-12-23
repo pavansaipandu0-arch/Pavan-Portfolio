@@ -1,0 +1,145 @@
+/* Dedicated Scroll Choreography: Education & Experience */
+.edu-reveal .section-header {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-reveal.is-visible .section-header {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.edu-reveal .edu-card {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.97);
+}
+
+.edu-reveal.is-visible .edu-card {
+  animation: eduCardEnter 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.edu-reveal.is-visible .edu-card:nth-child(1) { animation-delay: 0.08s; }
+.edu-reveal.is-visible .edu-card:nth-child(2) { animation-delay: 0.2s; }
+
+@keyframes eduCardEnter {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.edu__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.edu-card {
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 2.8vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-accent-border);
+  box-shadow: 0 18px 34px rgba(255, 107, 53, 0.14);
+}
+
+.edu-card--education {
+  border-top: 4px solid var(--color-accent);
+}
+
+.edu-card--experience {
+  border-top: 4px solid #ff8c61;
+}
+
+.edu-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.edu-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  display: grid;
+  place-items: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.edu-card:hover .edu-card__icon {
+  background: linear-gradient(135deg, #ff7e4d 0%, #ff6b35 100%);
+  color: #ffffff;
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.edu-card__badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.edu-card__badge--neutral {
+  background-color: var(--color-bg-soft);
+  color: var(--color-text-secondary);
+}
+
+.edu-card__title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.edu-card__org {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.edu-card--experience .edu-card__org {
+  color: var(--color-text-secondary);
+}
+
+.edu-card__desc {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  line-height: 1.66;
+}
+
+@media (max-width: 780px) {
+  .edu__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-reveal .section-header,
+  .edu-reveal .edu-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
